@@ -1,5 +1,12 @@
+[org.cinnamon]
+enable-polkit-agent = false
+enable-ssh-agent=false
+startup-animation=false
+favorite-apps=[]
+
 [org.cinnamon.launcher]
 memory-limit-enabled = false
 
 [org.cinnamon.desktop.interface]
 enable-animation = false
+gtk-overlay-scrollbars=false

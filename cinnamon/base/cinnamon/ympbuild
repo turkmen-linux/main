@@ -8,7 +8,6 @@ email='brkt8khn@gmail.com'
 maintainer='brkt8khn'
 license=('GPLv2')
 source=("https://github.com/linuxmint/cinnamon/archive/refs/tags/6.8.5.tar.gz"
-        "10-cinnamon-disable-polkit.patch"
         "99-cinnamon-defaults.gschema.override")
 depends=(nm-applet accountsservice cinnamon-control-center cinnamon-menus
         cinnamon-session cinnamon-settings-daemon cjs gsound gstreamer libcroco
@@ -27,9 +26,6 @@ arch=('x86_64')
 cd $name-$version
 
 
-prepare(){
-    patch -Np1 -i ../10-cinnamon-disable-polkit.patch
-}
 
 setup(){
     meson setup build --prefix=/usr \
