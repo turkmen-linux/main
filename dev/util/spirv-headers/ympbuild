@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 name='spirv-headers'
-release='5'
-version='1.4.313.0'
+release='6'
+version='1.4.357.0'
 url='https://github.com/KhronosGroup/SPIRV-Headers'
 description='Machine-readable files for the SPIR-V Registry'
 email='aliriza.keskin@pardus.org.tr'
 maintainer='aliriza'
 license=('Apache-2.0')
-source=("https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-1.4.313.0.tar.gz")
+source=("https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-$version.tar.gz")
 depends=()
 makedepends=()
-sha256sums=('f68be549d74afb61600a1e3a7d1da1e6b7437758c8e77d664909f88f302c5ac1')
+sha256sums=('4d703067a7e06331ccb37bdfed3f9b7879cc61969a2689ae95c95db34a47ff07')
 group=(dev.util)
 uses=()
 arch=('x86_64')

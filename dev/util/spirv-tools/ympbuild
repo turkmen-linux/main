@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 name='spirv-tools'
-release='3'
-version='1.4.313.0'
+release='4'
+version='1.4.357.0'
 url='https://github.com/KhronosGroup/SPIRV-Tools'
 description='Provides an API and commands for processing SPIR-V modules'
 email='aliriza.keskin@pardus.org.tr'
 maintainer='aliriza'
-license=('GPLv3')
+license=('Apache-2.0')
 source=("https://github.com/KhronosGroup/SPIRV-Tools/archive/refs/tags/vulkan-sdk-$version.tar.gz")
 depends=(spirv-headers gcc)
-makedepends=()
-sha256sums=('6b60f723345ceed5291cceebbcfacf7fea9361a69332261fa08ae57e2a562005')
+makedepends=(cmake ninja)
+sha256sums=('d31e7109b6ef3559067e53e520870eafed7c9534d00db9728814b6df03fa4a5e')
 group=(dev.util)
 uses=()
 arch=('x86_64')
@@ -22,6 +22,7 @@ local cmake_options=(
     -D BUILD_SHARED_LIBS=ON
     -D CMAKE_BUILD_TYPE=Release
     -D CMAKE_INSTALL_PREFIX=/usr
+    -D CMAKE_INSTALL_LIBDIR=lib64
     -D CMAKE_INSTALL_SYSCONFDIR=/etc
     -D CMAKE_SKIP_INSTALL_RPATH=ON
     -D SPIRV-Headers_SOURCE_DIR=/usr
@@ -37,6 +38,6 @@ build(){
 }
 
 package(){
-    ninja -C build install $jobs
+    DESTDIR="$DESTDIR" ninja -C build install $jobs
 }
 
