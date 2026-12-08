@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 name='muffin'
-release='6'
-version='6.6.3'
+release='7'
+version='6.8.7'
 url='https://github.com/linuxmint/muffin'
 description='Cinnamon window manager based on Mutter'
 email='brkt8khn@gmail.com'
@@ -12,7 +12,7 @@ depends=(cinnamon-desktop gobject-introspection libcanberra libinput
          libSM libxkbcommon startup-notification zenity graphene pipewire
          xorg-xwayland)
 makedepends=(meson intltool gobject-introspection wayland-protocols)
-sha256sums=('af1aa8e68699895a841415c007c7f3f48efc06f07c50d219d30f8131a981248e')
+sha256sums=('1c246ddbbe668769d2f37c79f037b993199736ac783adf08a9499101d9916044')
 group=(cinnamon.base)
 uses=()
 arch=('x86_64')

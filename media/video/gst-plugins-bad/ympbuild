@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 name='gst-plugins-bad'
-release='3'
-version='1.24.7'
+release='4'
+version='1.28.9'
 url='https://gitlab.freedesktop.org/gstreamer'
 description=' GStreamer plugins and helper libraries'
 email='bayramk@gmail.com'
@@ -11,7 +11,7 @@ source=("https://gstreamer.freedesktop.org/src/gst-plugins-bad/gst-plugins-bad-$
 #source=("https://gitlab.freedesktop.org/gstreamer/gst-plugins-bad/-/archive/$version/gst-plugins-bad-$version.tar.gz")
 depends=(gst-plugins-base)
 makedepends=()
-sha256sums=('75d513fc0ba635fb1f39786d890b73fbac5f4bc88ff39f2a9ff62f4b8f428f22')
+sha256sums=('4a4e0b7bf84f868378c48f143a7ac3a98923b488a5b74f1a35ba46bc3c43f6b1')
 group=(media.video)
 uses=()
 arch=('x86_64')

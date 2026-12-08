@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 name='gstreamer'
-release='2'
-version='1.24.7'
+release='3'
+version='1.28.9'
 url='https://gstreamer.freedesktop.org/'
 description='Multimedia graph framework - core'
 email='akarsu@protonmail.com'
@@ -10,7 +10,7 @@ license=('LGPL')
 source=("https://gstreamer.freedesktop.org/src/gstreamer/gstreamer-${version}.tar.xz")
 depends=(glib elfutils libxml2 orc)
 makedepends=(gobject-introspection gtk3 libcap python)
-sha256sums=('c0e75b124c52bb7a0c3dcdb734b2ad260ea7286a8745cf2ea629d4c849e6a958')
+sha256sums=('6dbf744f583131a34845cc641e803843766a9ba80ce00378a9043fd6d8d5fb38')
 group=(media.libs)
 uses=()
 arch=('x86_64')

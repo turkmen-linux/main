@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 name='glib'
-release='7'
-version='2.88.1'
-_version='2.88'
+release='8'
+version='2.90.2'
+_version='2.90'
 url='https://download.gnome.org/sources/glib/'
 description='Low-level core library that forms the basis for projects such as GTK+ and GNOME.'
 email='parduscix@yandex.ru'
@@ -12,7 +12,7 @@ source=("https://download.gnome.org/sources/glib/${_version}/glib-${version}.tar
         "glib.sysconf")
 depends=(libffi util-linux libpcre2 zlib)
 makedepends=( )
-sha256sums=('51ab804c56f6eab3e5045c774d1290ac5e4c923d4f9a3d8e33123bee45c1840e'
+sha256sums=('edf473b4f5ee70a31d2410622ee605dc4a2c8c46dbc0ec53c9abbaf3960232fd'
          'SKIP')
 uses=()
 arch=('x86_64')
