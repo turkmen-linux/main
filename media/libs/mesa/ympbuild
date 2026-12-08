@@ -8,7 +8,7 @@ email='aliriza.keskin@pardus.org.tr'
 maintainer='aliriza'
 license=('GPLv3')
 source=("https://gitlab.freedesktop.org/mesa/mesa/-/archive/mesa-$version/mesa-mesa-$version.tar.gz")
-depends=(libva libvdpau libdrm llvm elfutils libclc libglvnd eudev spirv-tools)
+depends=(libva libvdpau libdrm llvm elfutils libclc libglvnd eudev spirv-tools xorgproto libxkbcommon)
 makedepends=(git directx-headers py3-ply py3-yaml clang lld spirv-llvm-translator py3-mako glslang)
 sha256sums=('ff7f7beff953ea5bb5ad4efed7ffe313bfb683a954529e1969e3cc2eef9173ea')
 group=(media.libs)
@@ -19,8 +19,11 @@ arch=('x86_64')
 
 cd mesa-mesa-$version
 
-export CFLAGS="-O3 -s"
-export CXXFLAGS="-O3 -s"
+export CFLAGS="-O3 -fno-plt -fomit-frame-pointer"
+export CXXFLAGS="$CFLAGS"
+export LDFLAGS="-Wl,-O1,--sort-common,--as-needed,-z,relro,-z,now -fuse-ld=lld"
+export RUSTFLAGS="-C opt-level=3"
+
 
 export PATH=$PATH:/usr/lib64/rust/toolchains/stable-$(uname -m)-unknown-linux-gnu/bin:$HOME/.cargo/bin
 
@@ -33,23 +36,33 @@ options=(
     -D android-libbacktrace=disabled
     -D b_ndebug=true
     -D b_lto=false
-    -D gallium-drivers=asahi,crocus,d3d12,freedreno,i915,iris,llvmpipe,nouveau,r300,r600,radeonsi,softpipe,svga,virgl,zink
-    -D gallium-extra-hud=true
-    -D gallium-mediafoundation=disabled
-    -D gallium-rusticl-enable-drivers=asahi,freedreno,radeonsi
-    -D gallium-rusticl=true
+    -D egl=enabled
+    -D gbm=enabled
     -D gles1=disabled
+    -D gles2=enabled
+    -D glvnd=enabled
+    -D glx=dri
+    -D glx-direct=true
+    -D glx-read-only-text=false
+    -D gallium-drivers=crocus,i915,iris,llvmpipe,nouveau,r300,r600,radeonsi,softpipe,svga,virgl,zink
+    -D gallium-extra-hud=false
+    -D gallium-mediafoundation=disabled
+    -D gallium-rusticl=true
+    -D gallium-rusticl-enable-drivers=radeonsi
+    -D gallium-va=enabled
     -D html-docs=disabled
     -D intel-rt=enabled
     -D libunwind=disabled
+    -D llvm=enabled
+    -D shared-llvm=enabled
+    -D lmsensors=disabled
     -D microsoft-clc=disabled
     -D sysprof=false
     -D valgrind=disabled
     -D video-codecs=all
-    -D vulkan-drivers=amd,freedreno,intel,intel_hasvk,swrast,virtio,microsoft-experimental,nouveau,asahi,gfxstream
-    -D vulkan-layers=device-select,intel-nullhw,overlay,screenshot,vram-report-limit
+    -D vulkan-drivers=amd,intel,intel_hasvk,swrast,virtio,nouveau
+    -D vulkan-layers=device-select,overlay
 )
-
 unset meson
 
 setup(){
