@@ -9,12 +9,14 @@ maintainer='brkt8khn'
 license=('GPLv2')
 source=("https://github.com/linuxmint/cinnamon/archive/refs/tags/6.8.5.tar.gz"
         "99-cinnamon-defaults.gschema.override")
-depends=(nm-applet accountsservice cinnamon-control-center cinnamon-menus
-        cinnamon-session cinnamon-settings-daemon cjs gsound gstreamer libcroco
-		    libgnomekbd libkeybinder3 librsvg muffin nemo polkit-gnome py3-cairo py3-dbus py3-pygobject
-		    py3-pam py3-pexpect py3-pillow py3-inotify py3-tz py3-tinycss2 py3-xapp py3-requests
-		    timezonemap xapp xdg-desktop-portal-xapp ibus gtk4
-)
+depends=(accountsservice at-spi2-core cinnamon-control-center cinnamon-menus
+         cinnamon-session cinnamon-settings-daemon cjs gcr gdk-pixbuf glib
+         gsound gstreamer gtk-layer-shell gtk3 gtk4 gtk4-layer-shell ibus
+         libcroco libglvnd libgnomekbd libkeybinder3 librsvg libsecret muffin
+         networkmanager nm-applet pam polkit polkit-gnome py3-cairo
+         py3-dbus py3-inotify py3-pam py3-pexpect py3-pillow py3-pygobject
+         py3-requests py3-tinycss2 py3-tz py3-xapp timezonemap xapp
+         xdg-desktop-portal-xapp xdotool)
 makedepends=(meson gobject-introspection intltool py3-sass)
 sha256sums=('3f11a8168e0ad68dda4a9394a29a1397faa7ab89babf0b01933e76d6146cc9d1'
             'SKIP'
