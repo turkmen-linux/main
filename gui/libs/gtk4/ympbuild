@@ -12,7 +12,7 @@ source=("https://download.gnome.org/sources/gtk/${version:0:4}/gtk-${version}.ta
 depends=(cairo libXi libXext libXfixes libXcursor libXdamage librsvg at-spi2-core
          shared-mime-info gdk-pixbuf libxkbcommon libepoxy colord libcloudproviders
          dconf cantarell-fonts libpng libXcomposite libXinerama glib libXrandr pango
-         wayland)
+         wayland graphene gst-plugins-bad gst-plugins-base harfbuzz libtiff)
 makedepends=()
 sha256sums=('223e0aaa0b483e65660bbddea2b2ffb278868d954b7558cc794cd7a847b3a158'
          'SKIP')
