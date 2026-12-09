@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
 name='firefox-installer'
-release='5'
-version='1.0.3'
+release='6'
+version='2.0.0'
 url='https://turkman/devel/sources/firefox-installer'
 description='Firefox installer'
 email='aliriza.keskin@pardus.org.tr'
 maintainer='aliriza'
 license=('GPLv3')
-source=("https://gitlab.com/turkman/devel/sources/firefox-installer/-/archive/$version/firefox-installer-$version.tar.gz")
-depends=(alsa-lib ffmpeg libX11)
+source=("https://codeberg.org/turkmen-linux/firefox-installer/archive/$version.tar.gz")
+depends=(alsa-lib ffmpeg libX11 gtk3 curl)
 makedepends=()
-sha256sums=('ff614bf71fd949fa317c8ab3047632298c6cd96fcfcc02d06b0a5a79309db5fc')
+sha256sums=('62f0aa5ca15d2a531aa7f287e0b6d383506d534409f8e52e4678ab3fa3c9e298')
 group=(www.client)
 uses=()
 arch=('x86_64')
 
-cd $name-$version
+cd $name
 
 setup(){
     meson setup build --prefix=/usr
