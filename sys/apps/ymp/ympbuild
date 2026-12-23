@@ -10,7 +10,7 @@ license=('GPLv3')
 source=("https://codeberg.org/turkmen-linux/ymp2/archive/$version.tar.gz")
 depends=(curl readline ncurses libarchive openssl)
 makedepends=(vala)
-sha256sums=('a30e75c249362cb9b4ecca3749304511704f3761e494ad9d9d5ad2e866630680')
+sha256sums=('e91da954a9b24d0420629990f403a1ab9e0391c5e0496f5d693b7c972274930b')
 group=(sys.apps)
 arch=('x86_64')
 
