@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
 name='live-boot'
-release='7'
-version='2.3'
+release='8'
+version='2.4'
 url='https://gitlab.com/turkman/devel/sources/live-boot'
 description='initramfs tools live hooks'
 email='aliriza.keskin@pardus.org.tr'
 maintainer='aliriza'
 license=('GPLv3')
-source=("https://gitlab.com/turkman/devel/sources/live-boot/-/archive/$version/live-boot-$version.tar.gz")
+source=("https://codeberg.org/turkmen-linux/live-boot/archive/$version.tar.gz")
 depends=(mkinitrd cryptsetup)
 makedepends=()
-sha256sums=('af6bdceab1d2b8d7d116530cc6305a907fc6f53acdb137e1cf7502914e290fc2')
+sha256sums=('d3693efb00f982720245469172f4aa807b3576ad7d7d4b76ddaa15fb64646741')
 group=(sys.kernel)
 uses=()
 arch=('x86_64')
 
-cd $name-$version
+cd $name
 
 package(){
     make install

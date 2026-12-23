@@ -1,33 +1,27 @@
 #!/usr/bin/env bash
 name='ymp'
-release='5'
-version='1.3.1'
+release='6'
+version='2.0.0'
 url='https://gitlab.com/turkman/devel/sources/ymp'
 description='Yerli ve Milli Package manager'
 email='parduscix@yandex.ru'
 maintainer='sulincix'
 license=('GPLv3')
-source=("https://gitlab.com/turkman/devel/sources/ymp/-/archive/${version}/ymp-${version}.tar.gz")
-depends=(glib readline ncurses)
+source=("https://codeberg.org/turkmen-linux/ymp2/archive/$version.tar.gz")
+depends=(curl readline ncurses libarchive openssl)
 makedepends=(vala)
-sha256sums=('8c2ae4fe555fa27d33a98f351004fe5f747bebacef31ec58e5d70c5b731d0b6f')
-uses=(curl libarchive)
-curl_depends=(curl)
-libarchive_depends=(libarchive)
+sha256sums=('a30e75c249362cb9b4ecca3749304511704f3761e494ad9d9d5ad2e866630680')
 group=(sys.apps)
 arch=('x86_64')
 
-cd $name-$version
+cd ymp2
 
 unset CFLAGS
 unset CXXFLAGS
 
 setup(){
     meson setup build --prefix=/usr \
-        --libdir=/usr/lib64 \
-        $(use_opt curl  -Dlibcurl=true -Dlibcurl=false) \
-        $(use_opt libarchive -Dlibarchive=true -Dlibarchive=false) \
-        -Ddebug=true -Dscripts=true -Dlibbrotli=false
+        --libdir=/usr/lib64
 }
 
 build(){

@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
 name='mkinitrd'
-release='11'
-version='1.0.2'
+release='12'
+version='1.1.0'
 url='https://gitlab.com/turkman/devel/sources/mkinitrd'
 description='Initial ramdisk system from turkman linux'
 email='aliriza.keskin@pardus.org.tr'
 maintainer='aliriza'
 license=('GPLv3')
-source=("https://gitlab.com/turkman/devel/sources/mkinitrd/-/archive/$version/mkinitrd-$version.tar.gz"
+source=("https://codeberg.org/turkmen-linux/mkinitrd/archive/$version.tar.gz"
         "mkinitrd.sysconf")
 depends=(findutils coreutils)
 makedepends=()
-sha256sums=('51d882b0ec354a813d6cffc6bef698268efefa447e5b351465a531841bc2e1f3'
+sha256sums=('977f8f1728caee7ca87a42cd15119814886bf27537e758fdbc35623279a908e1'
             'SKIP')
 uses=()
 group=(sys.kernel)
 arch=('x86_64')
 
-cd $name-$version
+cd $name
 
 setup(){
     meson setup build \
